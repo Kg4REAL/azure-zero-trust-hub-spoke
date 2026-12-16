@@ -1,6 +1,6 @@
-# Architecture — réalisé vs cible
+# Architecture : état actuel et cible
 
-Deux schémas existent : [`azure-hub-spoke-architecture.png`](../azure-hub-spoke-architecture.png) (infrastructure cible) et [`diagrams/architecture-v2.png`](./diagrams/architecture-v2.png) (vue par plans Zero Trust). Ce document dit **ce qui est réellement déployé**.
+Le schéma [`azure-hub-spoke-architecture.png`](../azure-hub-spoke-architecture.png) représente la cible. Ce document décrit l'état du lab et les différences avec cette cible.
 
 ## Principes de conception
 
@@ -33,17 +33,17 @@ Deux schémas existent : [`azure-hub-spoke-architecture.png`](../azure-hub-spoke
 | Élément | Schéma cible | État réel | Écart à documenter |
 | :--- | :--- | :--- | :--- |
 | Accès administrateur | Azure Bastion (sans IP publique) | **Jumpbox** `vm-hub-jumpbox` **avec IP publique** | Documenter la restriction NSG ; Bastion = évolution (coût horaire) |
-| Région | Spain Central partout | `vm-win11-zt` en **France Central** | Exception à justifier dans l'ADR-0001 |
-| Azure Firewall | ✅ | ✅ déployé puis supprimé (session courte) | Preuves = captures/exports |
-| Key Vault + Private Endpoint | ✅ | ✅ | — |
-| Storage (Blob) + Private Endpoint | ✅ | ❌ non déployé | Périmètre futur |
-| PostgreSQL + Private Endpoint | ✅ | ❌ non déployé | Périmètre futur |
+| Région | Spain Central partout | `vm-win11-zt` en **France Central** | Justifier l'exception |
+| Azure Firewall | Prévu | Déployé pendant les tests, puis supprimé | Captures et exports à intégrer |
+| Key Vault + Private Endpoint | Prévu | Déployé | — |
+| Storage (Blob) + Private Endpoint | Prévu | Non déployé | À étudier |
+| PostgreSQL + Private Endpoint | Prévu | Non déployé | À étudier |
 | Sous-réseau dédié aux PE | `snet-private-endpoints` | `snet-db` utilisé pour le PE | Renommer ou aligner le schéma |
-| NSG / ASG | ✅ | NSG par sous-réseau | ASG non utilisés |
-| Terraform + Checkov/Trivy | ✅ | 🚧 App OIDC prête, code à écrire | Module 07 |
-| Sentinel | « optionnel » | ✅ déployé | Mettre le schéma à jour |
+| NSG / ASG | Prévu | NSG par sous-réseau | ASG non utilisés |
+| Terraform + Checkov/Trivy | Prévu | App OIDC créée, code à écrire | Module 07 |
+| Sentinel | Présenté comme optionnel | Déployé | Mettre le schéma à jour |
 
-> 💡 Conseil : ajouter une légende « *déployé / prévu* » sur le schéma (traits pleins vs pointillés) pour que le visuel reste honnête.
+Le schéma gagnerait à distinguer clairement les ressources déployées de celles qui restent prévues.
 
 ## Flux principaux
 
@@ -58,4 +58,4 @@ Deux schémas existent : [`azure-hub-spoke-architecture.png`](../azure-hub-spoke
 
 - **NAT Gateway vs UDR** : une route par défaut vers un Firewall l'emporte pour le trafic sortant ; indiquer quel sous-réseau utilise la NAT Gateway.
 - **Peering** : par défaut le trafic circule librement entre réseaux appairés → les NSG sont la vraie frontière (voir [lessons-learned](./lessons-learned.md)).
-- **Région unique** ([ADR-0001](./adr/0001-regions-et-politique.md)) : pas de redondance géographique, hors périmètre du lab.
+- **Région unique** : pas de redondance géographique, hors périmètre du lab.

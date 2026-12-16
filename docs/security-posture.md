@@ -1,4 +1,4 @@
-# Posture de sécurité — Defender for Cloud
+# Résultats Defender for Cloud
 
 Source : exports du **13/12/2026** (`05-secops-monitoring/exports/`), référentiel *Microsoft cloud security benchmark*.
 
@@ -10,24 +10,24 @@ Source : exports du **13/12/2026** (`05-secops-monitoring/exports/`), référent
 | ↳ High / Medium / Low | 9 / 8 / 6 |
 | Évaluations MCSB | 98 — **22** réussies · **42** en échec · **34** non applicables |
 
-> Lecture honnête : le lab privilégie le **coût maîtrisé** (Foundational CSPM, plans payants éteints). Les écarts sont **connus, classés et planifiés**, pas ignorés.
+Les plans Defender payants ne sont pas activés afin de limiter les coûts du lab. Les recommandations ci-dessous restent donc à examiner ou à accepter explicitement.
 
 ## Backlog de remédiation
 
 | Sév. | Constat | Cause probable | Action proposée | Coût |
 | :---: | :--- | :--- | :--- | :---: |
-| 🔴 | Chiffrement Azure Disk / EncryptionAtHost (Linux ×2, Windows ×1) | Option non activée sur les VMs | Activer *Encryption at host* | Faible |
-| 🔴 | Mises à jour système périodiques (×2) | Update Manager non configuré | Activer l'évaluation périodique | Faible |
-| 🔴 | Defender CSPM / for Key Vault / Resource Manager / Storage | Plans payants désactivés | Activer brièvement lors de démos | Variable |
-| 🟠 | Encryption at host (×3) | Idem chiffrement | Idem | Faible |
-| 🟠 | Guest Configuration (×3) | Extension absente | Installer l'extension | Faible |
-| 🟠 | Key Vault : protection contre la suppression | *Purge protection* désactivée | Activer (irréversible) | Nul |
-| 🟠 | Notification e-mail alertes High | Contact de sécurité absent | Renseigner l'e-mail de sécurité | Nul |
-| 🟢 | Azure Backup des VMs (×3) | Non configuré (lab éphémère) | Accepter (risque documenté) | Variable |
-| 🟢 | Journaux de diagnostic Key Vault | Non envoyés à Log Analytics | Activer → alimente Sentinel | Faible |
+| High | Chiffrement Azure Disk / EncryptionAtHost (Linux ×2, Windows ×1) | Option non activée sur les VMs | Activer *Encryption at host* | Faible |
+| High | Mises à jour système périodiques (×2) | Update Manager non configuré | Activer l'évaluation périodique | Faible |
+| High | Defender CSPM pour Key Vault, Resource Manager et Storage | Plans payants désactivés | Activer brièvement lors des démonstrations | Variable |
+| Medium | Encryption at host (×3) | Paramètre de chiffrement non activé | Activer *Encryption at host* | Faible |
+| Medium | Guest Configuration (×3) | Extension absente | Installer l'extension | Faible |
+| Medium | Key Vault : protection contre la suppression | *Purge protection* désactivée | L'activer (irréversible) | Nul |
+| Medium | Notification e-mail pour les alertes High | Contact de sécurité absent | Renseigner l'adresse de contact | Nul |
+| Low | Azure Backup des VMs (×3) | Non configuré pour ce lab éphémère | Accepter le risque ou configurer une sauvegarde | Variable |
+| Low | Journaux de diagnostic Key Vault | Non envoyés à Log Analytics | Les activer pour les exploiter dans Sentinel | Faible |
 
-## Décision à renseigner
+## Suivi à compléter
 
-Pour chaque ligne : **Remédié / Accepté / Planifié** + date. Cette colonne transforme la liste en preuve de gouvernance.
+Pour chaque recommandation, noter si elle est **remédiée**, **acceptée** ou **planifiée**, avec la date de décision.
 
 <!-- TODO : ajouter la capture du Secure Score après remédiation (avant/après) -->

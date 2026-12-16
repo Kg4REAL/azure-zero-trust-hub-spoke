@@ -1,10 +1,10 @@
-# Limites connues & feuille de route
+# Limites et prochaines étapes
 
-Documenter ses limites est un signal de maturité : voici ce qui reste, classé par priorité.
+Voici les écarts relevés dans le dépôt et les améliorations envisagées.
 
-## 🔧 À corriger (cohérence du dépôt)
+## À corriger dans la documentation
 
-| # | Sujet | Action |
+| # | Sujet | Prochaine action |
 | :-: | :--- | :--- |
 | 1 | `CA03 – Bloquer pays interdits` est **désactivée** dans l'export | La réactiver ou expliquer pourquoi |
 | 2 | Politique « appareil conforme » non numérotée | Renommer en `CA05` |
@@ -15,7 +15,7 @@ Documenter ses limites est un signal de maturité : voici ce qui reste, classé 
 | 7 | La politique de restriction de régions n'est pas dans l'export Policy | Ré-exporter |
 | 8 | Schéma = cible (Bastion, Storage, PostgreSQL) | Distinguer *déployé* / *prévu* |
 
-## 🛡️ Durcissement technique
+## Durcissement technique
 
 - Mettre l'accès jumpbox sous **NSG restreint** à l'IP de confiance, ou déployer **Bastion**.
 - **Azure RBAC sous PIM** pour `Owner` (Entra ID P2 le permet).
@@ -24,13 +24,13 @@ Documenter ses limites est un signal de maturité : voici ce qui reste, classé 
 - Chiffrement *Encryption at host*, évaluation des mises à jour, Guest Configuration ([security-posture](./security-posture.md)).
 - Terraform : rôle de moindre privilège pour `apply`, *backend* distant verrouillé.
 
-## 🚀 Évolutions
+## Évolutions possibles
 
-| Priorité | Évolution | Valeur |
+| Priorité | Évolution | Intérêt |
 | :-: | :--- | :--- |
-| ⭐⭐⭐ | Terraform + GitHub Actions OIDC + Checkov/Trivy | Reproductibilité, DevSecOps |
-| ⭐⭐⭐ | Règles KQL supplémentaires + playbook Logic App (réponse automatique) | Detection engineering / SOAR |
-| ⭐⭐ | Storage + PostgreSQL derrière Private Endpoints | Aligner réalisé et cible |
-| ⭐⭐ | Azure Bastion | Zéro IP publique d'administration |
-| ⭐ | Étiquettes de sensibilité Purview, BitLocker via Intune | Protection des données |
-| ⭐ | Version anglaise du README | Visibilité internationale |
+| Haute | Terraform + GitHub Actions OIDC + Checkov/Trivy | Déploiements reproductibles et vérifications automatisées |
+| Haute | Règles KQL supplémentaires et playbook Logic App | Détection et réponse aux incidents |
+| Moyenne | Storage et PostgreSQL derrière des Private Endpoints | Compléter l'architecture cible |
+| Moyenne | Azure Bastion | Éviter une IP publique pour l'administration |
+| Basse | Étiquettes Purview et BitLocker via Intune | Renforcer la protection des données |
+| Basse | Traduction anglaise du README | Présenter le projet à un public plus large |

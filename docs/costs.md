@@ -1,11 +1,11 @@
-# Coûts et FinOps
+# Coûts du laboratoire
 
-Le lab doit rester dans le crédit d'essai. Règles appliquées :
+Le lab utilise un crédit d'essai. Pour limiter les dépenses :
 
-- Budget et alertes de coût créés **avant** tout déploiement (preuve : [`00-scoping`](../00-scoping/)).
-- Services facturés à l'heure : déployés par **sessions courtes**, supprimés le jour même (ne pas oublier les IP publiques associées).
-- VM désallouées après chaque test (le disque reste facturé) — état constaté dans l'export : **3 VMs sur 3 désallouées**.
-- Contrôle du crédit restant à chaque fin de session.
+- Le budget et les alertes sont créés avant les déploiements (voir [`00-scoping`](../00-scoping/)).
+- Les services facturés à l'heure sont utilisés pendant des sessions courtes, puis supprimés avec leurs IP publiques.
+- Les VMs sont désallouées après les tests ; leurs disques restent facturés. L'export consulté indiquait trois VMs désallouées.
+- Le crédit restant est vérifié à la fin de chaque session.
 
 | Ressource | Facturation | Pratique appliquée | Durée de la session |
 |---|---|---|---|
@@ -18,7 +18,7 @@ Le lab doit rester dans le crédit d'essai. Règles appliquées :
 
 **Coût total constaté** : <!-- TODO : à lire dans Cost Management -->
 
-## Leviers d'optimisation retenus
+## Mesures de réduction des coûts
 
 | Levier | Effet |
 | :--- | :--- |

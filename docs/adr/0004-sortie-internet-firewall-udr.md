@@ -15,6 +15,6 @@ Un serveur applicatif compromis ne doit pas pouvoir contacter librement Internet
 Option **3** : route `rt-spoke-to-hub` sur `snet-app`, règles autorisant uniquement GitHub et Ubuntu.
 
 ## Conséquences
-- ✅ Filtrage par FQDN, journalisation centralisée, refus par défaut prouvé (`HTTP 470`).
-- ⚠️ Coût horaire élevé → Firewall déployé en sessions courtes.
-- ⚠️ Cohabitation avec la NAT Gateway à clarifier (l'UDR prime pour le trafic sortant du sous-réseau).
+- Le filtrage par FQDN et le refus par défaut ont été vérifiés (`HTTP 470`).
+- Le Firewall est facturé à l'heure ; il est déployé uniquement pendant les tests.
+- Il reste à préciser comment la NAT Gateway est utilisée avec l'UDR sur chaque sous-réseau.

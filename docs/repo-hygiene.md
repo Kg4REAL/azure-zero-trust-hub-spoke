@@ -1,6 +1,6 @@
-# Hygiène du dépôt — publier sans fuite
+# Hygiène du dépôt
 
-Un lab de sécurité public doit lui-même être irréprochable. Un contrôle des fichiers de l'archive a relevé les points suivants à traiter **avant publication** :
+Les exports et captures du lab peuvent contenir des informations sur le tenant. Avant de publier des fichiers, vérifier les points suivants :
 
 | Constat | Où | Risque | Action |
 | :--- | :--- | :--- | :--- |
@@ -9,17 +9,17 @@ Un lab de sécurité public doit lui-même être irréprochable. Un contrôle de
 | **GUID** (abonnement, tenant, objets) | JSON des politiques CA, CSV Policy/RBAC/Defender, `topology.svg` | Cartographie du tenant | Passer `scripts/sanitize.py` puis `check-repo.sh` |
 | **IP publiques** (jumpbox, poste Windows) | `AzureVirtualMachines.csv` | Exposition directe | Remplacer par `203.0.113.x` (plage de documentation) |
 | Identifiants dans les archives `.zip` | `DevicesWithInventory_….zip`, export ARM | Fuites cachées | Contrôler le contenu avant de committer |
-| Captures d'écran | tous les modules | E-mails, IDs, onglets visibles | Suivre [screenshots-guide](./screenshots-guide.md) |
+| Captures d'écran | tous les modules | E-mails, identifiants et autres informations visibles | Relire chaque capture avant publication et supprimer ses métadonnées |
 
-## Procédure avant chaque `git push`
+## Vérifications avant publication
 
 ```bash
-./scripts/sanitize.py exports-raw/ …   # pseudonymise
+./scripts/sanitize.py                 # pseudonymise les exports-raw/
 ./scripts/check-repo.sh                # doit afficher OK
 exiftool -all= -overwrite_original **/*.png
 git diff --stat                        # relire
 ```
 
-> 🔁 Si un identifiant réel a déjà été poussé : **le changer / faire une rotation**, puis purger l'historique Git (`git filter-repo`). Supprimer le fichier ne suffit pas.
+Si un identifiant réel a déjà été poussé, il faut le révoquer ou le faire tourner, puis nettoyer l'historique Git avec `git filter-repo`. Supprimer le fichier du dernier commit ne suffit pas.
 
-Rappel : le pare-feu et les Private Endpoints sont supprimés après les tests, mais les identifiants de tenant restent exploitables pour la reconnaissance.
+La suppression du pare-feu et des Private Endpoints après les tests ne retire pas les identifiants du tenant présents dans les exports.
