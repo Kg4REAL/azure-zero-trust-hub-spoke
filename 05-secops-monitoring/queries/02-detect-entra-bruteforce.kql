@@ -1,0 +1,6 @@
+// Règle : SOC - Echec Connexion Multiple Entra ID
+// Sévérité : Medium | MITRE ATT&CK : T1110 (Brute Force)
+SigninLogs
+| where ResultType != "0"
+| summarize EchecCount = count() by UserPrincipalName, IPAddress, bin(TimeGenerated, 5m)
+| where EchecCount >= 5
