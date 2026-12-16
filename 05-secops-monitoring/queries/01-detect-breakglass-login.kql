@@ -1,0 +1,10 @@
+// Règle : SOC - Utilisation du Compte Break-Glass
+// Sévérité : High | MITRE ATT&CK : T1078 (Valid Accounts) / Privilege Escalation
+// Planification : toutes les 5 minutes
+// NB : remplacer la valeur ci-dessous par le(s) UPN réel(s) dans Sentinel.
+//      Ne jamais committer d'identifiant réel (voir docs/repo-hygiene.md).
+let breakGlassAccounts = dynamic(["breakglass@<tenant>.onmicrosoft.com"]);
+SigninLogs
+| where UserPrincipalName in~ (breakGlassAccounts)
+| where ResultType == "0"
+| project TimeGenerated, UserPrincipalName, IPAddress, Location, AppDisplayName
