@@ -12,14 +12,14 @@ Les modules suivent les étapes du projet :
 
 | Module | Sujet | État dans le dépôt |
 | :--- | :--- | :--- |
-| [`00-scoping`](./00-scoping/) | Gouvernance, Azure Policy et budget | Documentation en cours |
-| [`01-identity-entra`](./01-identity-entra/) | Identités, PIM et accès conditionnel | Documentation en cours |
-| [`02-endpoints-m365`](./02-endpoints-m365/) | Intune, Autopilot et protection des données | Documentation en cours |
-| [`03-network-hub-spoke`](./03-network-hub-spoke/) | Réseau, pare-feu, routage et DNS privé | Documentation en cours |
-| [`04-data-private-endpoints`](./04-data-private-endpoints/) | Key Vault et Private Endpoint | Documentation en cours |
-| [`05-secops-monitoring`](./05-secops-monitoring/) | Sentinel, KQL et Defender for Cloud | Documentation en cours |
-| [`06-attack-and-harden`](./06-attack-and-harden/) | Tests des contrôles et détection | Documentation en cours |
-| [`07-iac-cicd`](./07-iac-cicd/) | Terraform et GitHub Actions avec OIDC | À construire |
+| [`00-scoping`](./00-scoping/) | Gouvernance, Azure Policy et budget | README présent ; captures et exports à ajouter |
+| [`01-identity-entra`](./01-identity-entra/) | Identités, PIM et accès conditionnel | README présent ; captures et exports à ajouter |
+| [`02-endpoints-m365`](./02-endpoints-m365/) | Intune, Autopilot et protection des données | README présent ; captures et exports à ajouter |
+| [`03-network-hub-spoke`](./03-network-hub-spoke/) | Réseau, pare-feu, routage et DNS privé | README présent ; captures et exports à ajouter |
+| [`04-data-private-endpoints`](./04-data-private-endpoints/) | Key Vault et Private Endpoint | README présent ; preuves et script à ajouter |
+| [`05-secops-monitoring`](./05-secops-monitoring/) | Sentinel, KQL et Defender for Cloud | README et une requête KQL présents ; preuves à ajouter |
+| [`06-attack-and-harden`](./06-attack-and-harden/) | Tests des contrôles et détection | README présent ; preuves à ajouter |
+| [`07-iac-cicd`](./07-iac-cicd/) | Terraform et GitHub Actions avec OIDC | Conception documentée ; code et pipeline à construire |
 
 ## Architecture
 
