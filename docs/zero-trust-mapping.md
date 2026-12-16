@@ -1,6 +1,6 @@
-# Cartographie Zero Trust
+# Correspondance avec les principes Zero Trust
 
-Trois principes directeurs (Microsoft) : **Verify explicitly · Use least privilege · Assume breach**.
+Les contrôles du lab sont regroupés selon les trois principes Microsoft : **Verify explicitly**, **Use least privilege** et **Assume breach**.
 
 ## Par pilier
 

@@ -15,6 +15,6 @@ L'application doit lire des secrets sans qu'aucun mot de passe ou clé ne soit s
 Option **3** : rôle minimal `Key Vault Secrets User` pour l'identité de `vm-app-prod`, accès réseau uniquement via `pe-kv-zt-secops` (`10.1.3.4`), résolution par `privatelink.vaultcore.azure.net`, renforcé par l'Azure Policy refusant l'accès public.
 
 ## Conséquences
-- ✅ Aucune donnée d'identification statique, surface réseau minimale, traçabilité RBAC.
-- ⚠️ Coût horaire du Private Endpoint ; dépendance au DNS privé (une zone mal liée casse la résolution).
-- ⚠️ À compléter : *purge protection* et journaux de diagnostic.
+- Pas d'identifiant statique pour l'application ; accès réseau limité et attribution des droits traçable dans RBAC.
+- Le Private Endpoint est facturé à l'heure. Une erreur de configuration DNS peut empêcher la résolution du coffre.
+- La protection contre la suppression et les journaux de diagnostic restent à configurer.

@@ -1,15 +1,15 @@
-# 02 — Endpoints (Intune), Autopilot & Purview DLP (`02-endpoints-m365`)
+# 02 — Appareils, Intune, Autopilot et Purview DLP (`02-endpoints-m365`)
 
-> **Piliers Zero Trust : Appareils · Applications · Données** · *Verify device health* · *Protect data*
+Ce module décrit la gestion des appareils Windows, les protections BYOD et les règles DLP testées dans le lab.
 
-## 🎯 Objectifs
+## Objectifs
 
 1. **MDM (Intune)** : enrôler Windows 11, durcir (Settings Catalog), déployer sans intervention, évaluer la conformité en continu.
 2. **Autopilot** : déploiement *zero-touch*, compte standard sans droits administrateur local.
 3. **MAM (BYOD)** : protéger Outlook / Teams / OneDrive sur terminaux personnels **sans** contrôler l'appareil.
 4. **M365 & Purview DLP** : sécuriser messagerie et partage, bloquer la fuite de données de cartes bancaires.
 
-## 🛠️ Configurations déployées
+## Configurations décrites
 
 | Domaine | Élément | Détail |
 | :--- | :--- | :--- |
@@ -22,13 +22,13 @@
 | SharePoint / OneDrive | Partage externe | Limité aux invités authentifiés (*New and existing guests*) |
 | Purview DLP | Politique PCI DSS | Exchange, Teams, SharePoint, OneDrive — blocage des numéros de carte |
 
-## 🔬 Validation
+## Vérifications
 
 - L'appareil `vm-win11-zt` apparaît **enrôlé et conforme** (capture 01).
 - Un poste **non conforme** perd l'accès aux ressources → scénario 1 du module [06](../06-attack-and-harden/).
 - Les données de test DLP sont **fictives** (aucune vraie donnée de carte).
 
-## 📸 Preuves
+## Captures à intégrer
 
 | Fichier | Ce qu'il prouve |
 | :--- | :--- |
@@ -41,7 +41,7 @@
 | `07-m365-exchange-sharepoint.png` | Boîte partagée + durcissement du partage |
 | `08-purview-dlp-policy.png` | Politique DLP PCI DSS |
 
-## 📦 Exports (`exports/`)
+## Exports (`exports/`)
 
 | Fichier | Contenu |
 | :--- | :--- |
@@ -50,11 +50,11 @@
 | `Client apps_….csv` | Application Firefox déployée |
 | `DevicesWithInventory_….zip` | Inventaire des appareils *(contient des identifiants : pseudonymiser)* |
 
-## ⚠️ Limites
+## Limites
 
 - Lab à un seul poste Windows : la conformité à grande échelle (groupes, rings de mise à jour) n'est pas couverte.
 - BitLocker et la protection des étiquettes de sensibilité Purview sont des **évolutions possibles** (voir [roadmap](../docs/roadmap.md)).
 
-## ➡️ Suite
+## Étape suivante
 
 Réseau Hub & Spoke : [`03-network-hub-spoke`](../03-network-hub-spoke/).

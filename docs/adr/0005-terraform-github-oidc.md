@@ -15,5 +15,5 @@ L'infrastructure a été construite à la main. Elle doit devenir reproductible,
 Option **3** : l'App Registration `GitHub-Actions-OIDC-ZT` reçoit une identité fédérée liée au dépôt ; aucun `CLIENT_SECRET`. Rôle initial `Reader`, à élargir au strict nécessaire pour `apply`.
 
 ## Conséquences
-- ✅ Pas de secret à faire tourner ni à voler ; traçabilité des déploiements.
-- ⚠️ Configuration plus fine (sujet du jeton, environnement protégé) ; état Terraform à héberger dans un *backend* distant.
+- Aucun secret client statique n'est nécessaire ; les déploiements peuvent être associés au dépôt.
+- Il reste à configurer le sujet du jeton, un environnement protégé et un backend distant pour l'état Terraform.

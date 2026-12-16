@@ -1,4 +1,4 @@
-# Runbook — reproduire et démonter le lab
+# Runbook : déployer et nettoyer le lab
 
 ## Prérequis
 
@@ -7,7 +7,7 @@
 | Abonnement Azure | *Azure for Students* ou essai gratuit ; régions autorisées à vérifier (ex. `spaincentral`) |
 | Tenant M365 / Entra | Essais **Entra ID P2** et **M365 E5** (Intune, Purview) — droits d'administrateur général |
 | Outils | Azure CLI, navigateur, poste Linux/Kali pour l'administration, un poste Windows 11 (VM) |
-| Dépôt | `git`, `python3`, `exiftool` (voir [screenshots-guide](./screenshots-guide.md)) |
+| Dépôt | `git`, `python3`, `exiftool` (pour supprimer les métadonnées des captures ; voir [hygiène du dépôt](./repo-hygiene.md)) |
 
 ## Ordre de déploiement
 
@@ -22,7 +22,7 @@
 | 7 | 06 | Rejouer les 5 scénarios, capturer les preuves | Tableau des résultats complété |
 | 8 | 07 | Terraform + pipeline OIDC | `plan` vert sans secret |
 
-> ⚠️ Toujours créer les politiques CA en **mode rapport seul** d'abord, et garder le break-glass hors portée avant d'activer.
+Avant d'activer une politique d'accès conditionnel, la tester en **mode rapport seul** et vérifier que le compte break-glass en est exclu.
 
 ## Exporter et publier proprement
 

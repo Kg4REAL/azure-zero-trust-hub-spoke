@@ -1,4 +1,4 @@
-# Modèle de menaces (STRIDE, simplifié)
+# Modèle de menaces STRIDE
 
 | Composant | Menace (STRIDE) | Scénario | Mesure en place | Preuve / étape |
 |---|---|---|---|---|
@@ -17,6 +17,6 @@
 
 ## Risques résiduels
 
-- Le break-glass est un compte **permanent** exclu du MFA : sa surveillance et ses tests réguliers sont indispensables ([ADR-0002](./adr/0002-break-glass.md)).
+- Le break-glass est un compte **permanent** exclu du MFA : sa surveillance et ses tests réguliers sont indispensables (voir le [module Identités](../01-identity-entra/README.md)).
 - Rôles Azure RBAC permanents (*Owner*) hors PIM.
 - Plans Defender payants non activés (choix de coût).
