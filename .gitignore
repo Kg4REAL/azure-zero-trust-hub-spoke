@@ -1,0 +1,27 @@
+# Exports bruts (contiennent de vrais identifiants) : ne jamais committer
+exports-raw/
+screenshots-raw/
+
+# Terraform
+.terraform/
+*.tfstate
+*.tfstate.*
+*.tfvars
+crash.log
+
+# Secrets et clés
+.env
+*.pem
+*.key
+*.pfx
+*.p12
+id_rsa*
+id_ed25519*
+
+# Azure CLI
+.azure/
+
+# Divers
+__pycache__/
+*.pyc
+.DS_Store
