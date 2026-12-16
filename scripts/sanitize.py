@@ -30,7 +30,7 @@ def sub_email(m):
     e = m.group(0).lower()
     if e.endswith("@example.com"):
         return e
-    return emails.setdefault(e, "user@example.com" % (len(emails) + 1))
+    return emails.setdefault(e, "user%d@example.com" % (len(emails) + 1))
 
 
 def sub_ip(m):

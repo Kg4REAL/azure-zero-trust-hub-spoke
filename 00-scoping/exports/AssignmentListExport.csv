@@ -1,0 +1,3 @@
+"Assignment name","Scope","Type"
+"ASC Default (subscription: 00000000-0000-0000-0000-000000000001)","Azure subscription 1","Initiative"
+"Azure Key Vault should disable public network access","Azure subscription 1","Policy"

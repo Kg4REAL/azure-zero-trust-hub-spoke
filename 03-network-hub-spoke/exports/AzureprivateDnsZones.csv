@@ -1,0 +1,3 @@
+﻿NAME,NUMBER OF RECORD SETS,MAX NUMBER OF RECORD SETS,NUMBER OF VIRTUAL NETWORK LINKS,NUMBER OF VIRTUAL NETWORK LINKS WITH AUTO REGISTRATION ENABLED,RESOURCE GROUP,SUBSCRIPTION,RESOURCE LINK
+"privatelink.vaultcore.azure.net","2","25000","1 / 1000","0 / 100","rg-zt-spoke-prod","Azure subscription 1","https://portal.azure.com#resource/subscriptions/00000000-0000-0000-0000-000000000001/resourceGroups/rg-zt-spoke-prod/providers/Microsoft.Network/privateDnsZones/privatelink.vaultcore.azure.net"
+"zerotrust.internal","2","25000","2 / 1000","1 / 100","rg-zt-spoke-prod","Azure subscription 1","https://portal.azure.com#resource/subscriptions/00000000-0000-0000-0000-000000000001/resourceGroups/rg-zt-spoke-prod/providers/Microsoft.Network/privateDnsZones/zerotrust.internal"
