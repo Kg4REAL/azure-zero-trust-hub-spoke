@@ -1,24 +1,24 @@
-# 05 — SOC : Sentinel, Defender for Cloud & Azure Arc (`05-secops-monitoring`)
+# 05 — Sentinel, Defender for Cloud et Azure Arc (`05-secops-monitoring`)
 
-> **Pilier Zero Trust : Visibilité & Détection** · *Assume breach* · *Continuous monitoring*
+Ce module décrit la collecte des journaux, les requêtes de détection et les résultats de Defender for Cloud.
 
-## 🎯 Objectifs
+## Objectifs
 
 1. **SIEM cloud-native** : `SigninLogs`, `AuditLogs`, `AzureActivity` ingérés dans `law-zt-secops-kg1` (Diagnostic Settings).
 2. **Detection engineering** : règles KQL sur mesure, planifiées toutes les 5 minutes, mappées **MITRE ATT&CK**.
 3. **Posture** : Defender for Cloud (*Foundational CSPM*) — Secure Score et conformité *Microsoft Cloud Security Benchmark*.
 4. **Hybride** : serveur VMware on-premise géré via **Azure Arc**.
 
-## 🔍 Règles de détection (`queries/`)
+## Règles de détection (`queries/`)
 
 | Règle | Sévérité | MITRE | Logique |
 | :--- | :---: | :--- | :--- |
-| **SOC – Utilisation du compte Break-Glass** | 🔴 High | `T1078` — Valid Accounts | Connexion réussie (`ResultType == 0`) du compte d'urgence |
-| **SOC – Échecs de connexion multiples Entra ID** | 🟠 Medium | `T1110` — Brute Force | ≥ 5 échecs par utilisateur et IP sur fenêtre de 5 min |
+| **SOC – Utilisation du compte Break-Glass** | High | `T1078` — Valid Accounts | Connexion réussie (`ResultType == 0`) du compte d'urgence |
+| **SOC – Échecs de connexion multiples Entra ID** | Medium | `T1110` — Brute Force | ≥ 5 échecs par utilisateur et IP sur fenêtre de 5 min |
 
 Chaque règle est testée dans le module [06](../06-attack-and-harden/) (scénario 5) ; table complète : [mitre-attack-mapping](../docs/mitre-attack-mapping.md).
 
-## 📊 Résultats Defender for Cloud (export du 13/12/2026)
+## Résultats Defender for Cloud (export du 13/12/2026)
 
 | Indicateur | Valeur |
 | :--- | :---: |
@@ -28,7 +28,7 @@ Chaque règle est testée dans le module [06](../06-attack-and-harden/) (scénar
 
 Analyse et plan de remédiation : [docs/security-posture.md](../docs/security-posture.md).
 
-## 📸 Preuves
+## Captures à intégrer
 
 | Fichier | Ce qu'il prouve |
 | :--- | :--- |
@@ -38,22 +38,22 @@ Analyse et plan de remédiation : [docs/security-posture.md](../docs/security-po
 | `04-defender-for-cloud-score.png` | Secure Score |
 | `05-defender-recommendations.png` | Recommandations CSPM |
 
-## 📦 Exports
+## Exports
 
 | Fichier | Contenu |
 | :--- | :--- |
 | `queries/01-detect-breakglass-login.kql` | Règle break-glass |
-| `queries/02-detect-entra-bruteforce.kql` | Règle brute force |
+| `queries/02-detect-entra-bruteforce.kql` | Fichier de la règle brute force à ajouter |
 | `exports/query_data.csv` | Résultat de la requête brute force (2 événements `50053`) |
 | `exports/MicrosoftDefenderForCloudRecommendations_….csv` | 23 recommandations |
 | `exports/MicrosoftDefenderForCloudRegulatoryCompliance_….csv` | 98 évaluations MCSB |
 
-## ⚠️ Points d'attention
+## Points à vérifier
 
 - ❗ La capture **Azure Arc** (`05-azure-arc-onprem-server.png`) était référencée mais **n'est pas dans l'archive** : l'ajouter ou retirer la mention.
 - L'extension du fichier de la capture 03 est `.jpg` (corrigé ci-dessus).
 - La requête break-glass contenait un identifiant réel codé en dur : version assainie fournie, voir [repo-hygiene](../docs/repo-hygiene.md).
 
-## ➡️ Suite
+## Étape suivante
 
 Valider tout cela par l'attaque : [`06-attack-and-harden`](../06-attack-and-harden/).

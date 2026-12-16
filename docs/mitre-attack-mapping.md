@@ -1,6 +1,6 @@
-# Cartographie MITRE ATT&CK
+# Correspondance MITRE ATT&CK
 
-> Mapping **indicatif** : technique visée → contrôle préventif → détection → preuve.
+Cette correspondance est indicative : elle relie chaque technique étudiée aux contrôles de prévention, aux détections et aux éléments de preuve prévus.
 
 | Technique | Tactique | Scénario / contexte | Prévention | Détection | Module |
 | :--- | :--- | :--- | :--- | :--- | :---: |
@@ -14,6 +14,6 @@
 
 ## Couverture et trous
 
-- ✅ **Couvert avec détection custom** : T1078, T1110.
-- 🟡 **Couvert en prévention seulement** : T1021, T1041/T1071, T1555.006, T1052.001, T1048 — ajouter des règles KQL (flux NSG, logs Firewall, logs Key Vault).
-- 🔜 **Idées de règles** : accès Key Vault depuis une identité inattendue, élévation PIM hors horaires, création de règle CA.
+- **Détection personnalisée présente** : T1078, T1110.
+- **Prévention seulement** : T1021, T1041/T1071, T1555.006, T1052.001, T1048. Les règles KQL associées aux flux NSG, au Firewall et au Key Vault restent à ajouter.
+- **Pistes de détection** : accès au Key Vault depuis une identité inattendue, élévation PIM hors horaires et création d'une règle CA.

@@ -1,153 +1,86 @@
-# 🛡️ Zero Trust Hub & Spoke sur Azure + Microsoft 365 — du design au SOC
+# Zero Trust sur Azure et Microsoft 365
 
-[![Azure](https://img.shields.io/badge/Microsoft-Azure-0078D4?logo=microsoftazure&logoColor=white)](#-stack-technique)
-[![Entra ID](https://img.shields.io/badge/Entra%20ID-P2-5E5EBA)](./01-identity-entra/)
-[![Sentinel](https://img.shields.io/badge/SIEM-Sentinel%20%2B%20KQL-D13438)](./05-secops-monitoring/)
-[![MITRE ATT&CK](https://img.shields.io/badge/MITRE-ATT%26CK-red)](./docs/mitre-attack-mapping.md)
-[![Modules](https://img.shields.io/badge/modules-7%2F8-brightgreen)](#-tableau-de-bord)
-[![License: MIT](https://img.shields.io/badge/license-MIT-lightgrey)](./LICENSE)
+Je construis ce dépôt autour d'un laboratoire Azure et Microsoft 365. J'y décris les choix d'architecture, les réglages que j'ai testés et les points qu'il me reste à terminer.
 
-> Un laboratoire complet, documenté et **prouvé** : identités, postes, réseau, données et supervision sécurisés selon les principes **Zero Trust** (*Verify explicitly · Least privilege · Assume breach*), puis **attaqué** pour vérifier que chaque contrôle tient.
+Le projet est encore en cours. Les preuves et exports ne sont pas tous présents dans le dépôt, et le module Terraform/GitHub Actions reste à réaliser. Les écarts connus sont notés dans les modules et dans la [feuille de route](./docs/roadmap.md).
 
----
+## Périmètre du laboratoire
 
-## 🎯 En bref
+Le lab couvre quatre groupes de ressources, deux réseaux virtuels en Hub & Spoke, ainsi que des services Entra ID P2, Intune, Purview, Sentinel, Defender for Cloud et Azure Arc. Il utilise un abonnement Azure for Students ; certains services ont donc été déployés uniquement pendant les tests pour limiter les coûts.
 
-| | |
-|---|---|
-| **Objectif** | Concevoir, déployer, attaquer et superviser une infrastructure Zero Trust de bout en bout (Azure + M365 E5) |
-| **Approche** | Chaque contrôle est accompagné d'une **preuve** (capture, export JSON/CSV, requête KQL) et d'un **test offensif** |
-| **Périmètre** | 4 Resource Groups, 2 VNets en Hub & Spoke, Entra ID P2, Intune, Purview, Sentinel, Defender for Cloud, Azure Arc |
-| **Région** | Spain Central ([ADR-0001](./docs/adr/0001-regions-et-politique.md)) |
-| **Budget** | Abonnement *Azure for Students* — services horaires déployés en sessions courtes ([coûts](./docs/costs.md)) |
+Les modules suivent les étapes du projet :
 
-### Ce que ce dépôt démontre
+| Module | Sujet | État dans le dépôt |
+| :--- | :--- | :--- |
+| [`00-scoping`](./00-scoping/) | Gouvernance, Azure Policy et budget | Documentation en cours |
+| [`01-identity-entra`](./01-identity-entra/) | Identités, PIM et accès conditionnel | Documentation en cours |
+| [`02-endpoints-m365`](./02-endpoints-m365/) | Intune, Autopilot et protection des données | Documentation en cours |
+| [`03-network-hub-spoke`](./03-network-hub-spoke/) | Réseau, pare-feu, routage et DNS privé | Documentation en cours |
+| [`04-data-private-endpoints`](./04-data-private-endpoints/) | Key Vault et Private Endpoint | Documentation en cours |
+| [`05-secops-monitoring`](./05-secops-monitoring/) | Sentinel, KQL et Defender for Cloud | Documentation en cours |
+| [`06-attack-and-harden`](./06-attack-and-harden/) | Tests des contrôles et détection | Documentation en cours |
+| [`07-iac-cicd`](./07-iac-cicd/) | Terraform et GitHub Actions avec OIDC | À construire |
 
-- **Identité** : PIM (rôles éligibles, élévation JIT), Conditional Access, Identity Protection, compte break-glass surveillé, SSO OIDC/SAML.
-- **Postes & données** : Intune MDM/MAM, Windows Autopilot, conformité appareil liée à l'accès conditionnel, DLP Purview (PCI DSS).
-- **Réseau** : Hub & Spoke, NSG, Azure Firewall (règles FQDN), routage forcé UDR, NAT Gateway, Private DNS.
-- **Secrets** : Key Vault en RBAC, Managed Identity (zéro mot de passe), Private Endpoint avec accès public coupé.
-- **Détection** : Sentinel, règles KQL mappées MITRE ATT&CK, Defender for Cloud (CSPM), Azure Arc.
-- **Validation** : 5 scénarios Red Team / Blue Team avec résultat observé.
+## Architecture
 
----
+![Schéma cible du laboratoire Zero Trust Hub & Spoke](./azure-hub-spoke-architecture.png)
 
-## 🏗️ Architecture
+Le schéma représente l'architecture visée, pas uniquement les ressources actuellement déployées. La différence entre le lab et la cible est détaillée dans [docs/architecture.md](./docs/architecture.md).
 
-![Architecture Zero Trust Hub & Spoke](./azure-hub-spoke-architecture.png)
+Le réseau comprend un hub et un spoke, des NSG, un Azure Firewall, des routes UDR, une NAT Gateway et du DNS privé. Côté données, le Key Vault utilise RBAC, une identité managée et un Private Endpoint. Les journaux sont centralisés dans Log Analytics et exploités par Sentinel.
 
-> ℹ️ Ce schéma représente l'**architecture cible**. Le détail de ce qui est déployé (et de ce qui reste à faire : Bastion, Storage, PostgreSQL, Checkov/Trivy) est dans **[docs/architecture.md](./docs/architecture.md)**.
+## Principes Zero Trust
 
-Vue d'ensemble par plan : **Identité** (Entra ID) → **Appareils & données** (Intune, M365, Purview) → **Réseau** (Hub & Spoke, Firewall) → **Données** (Key Vault + Private Endpoint) → **Détection** (Log Analytics, Sentinel, Defender).
+| Principe | Exemple dans le lab | Modules |
+| :--- | :--- | :--- |
+| Vérifier explicitement | MFA, risque de connexion, emplacement et conformité de l'appareil | 01, 02 |
+| Limiter les privilèges | PIM, rôle `Key Vault Secrets User` et règles NSG | 01, 03, 04 |
+| Partir du principe qu'une compromission est possible | Segmentation, sortie réseau filtrée et alertes Sentinel | 03, 04, 05, 06 |
 
----
+La [cartographie Zero Trust](./docs/zero-trust-mapping.md) donne le détail des contrôles.
 
-## 📊 Tableau de bord
+## Tests documentés
 
-| Module | Ce qui est démontré | Preuves | Statut |
-| :--- | :--- | :---: | :---: |
-| **[`00-scoping`](./00-scoping/)** | Resource Groups, Azure Policy, budget & alertes FinOps | 3 captures · 1 export | ✅ |
-| **[`01-identity-entra`](./01-identity-entra/)** | PIM, break-glass, Named Locations, 5 politiques CA, Identity Protection, SSO OIDC/SAML | 5 captures · 5 JSON | ✅ |
-| **[`02-endpoints-m365`](./02-endpoints-m365/)** | Intune MDM/MAM, Autopilot, durcissement USB, M365, DLP PCI DSS | 8 captures · 4 exports | ✅ |
-| **[`03-network-hub-spoke`](./03-network-hub-spoke/)** | Hub & Spoke, Firewall FQDN, UDR, NAT Gateway, Private DNS | 6 captures · 4 exports | ✅ |
-| **[`04-data-private-endpoints`](./04-data-private-endpoints/)** | Key Vault RBAC, Managed Identity, Private Endpoint (`10.1.3.4`) | 4 captures · 1 export | ✅ |
-| **[`05-secops-monitoring`](./05-secops-monitoring/)** | Sentinel, 2 règles KQL (T1078, T1110), Defender for Cloud, Arc | 5 captures · 3 exports · 2 KQL | ✅ |
-| **[`06-attack-and-harden`](./06-attack-and-harden/)** | 5 scénarios offensifs et résultats observés | 4 captures · 1 export | ✅ |
-| **[`07-iac-cicd`](./07-iac-cicd/)** | Terraform + GitHub Actions (OIDC sans secret) | — | 🚧 |
+Les modules décrivent cinq essais : accès depuis un appareil non conforme, trafic bloqué par un NSG, sortie Internet refusée par le pare-feu, accès externe au Key Vault et tentatives de connexion répétées. Les résultats rapportés et les éléments qui restent à ajouter sont dans [`06-attack-and-harden`](./06-attack-and-harden/).
 
----
+Les requêtes de détection sont associées aux techniques MITRE ATT&CK dans [docs/mitre-attack-mapping.md](./docs/mitre-attack-mapping.md).
 
-## 🧭 Zero Trust en un coup d'œil
+## Posture de sécurité
 
-| Principe | Comment il est appliqué ici | Module |
-| :--- | :--- | :---: |
-| **Verify explicitly** | MFA, risque de connexion, localisation, appareil conforme évalués à chaque accès | 01 · 02 |
-| **Least privilege** | PIM (aucun admin permanent), RBAC minimal (`Key Vault Secrets User`), NSG en refus par défaut | 01 · 03 · 04 |
-| **Assume breach** | Segmentation, sortie filtrée par le Firewall, secrets sans mot de passe, détection Sentinel, tests d'attaque | 03 · 04 · 05 · 06 |
+Les exports Defender for Cloud datés du 13 décembre 2026 comptent 23 recommandations ouvertes (9 High, 8 Medium et 6 Low) et 98 évaluations MCSB (22 réussies, 42 en échec et 34 non applicables). Les plans Defender payants n'ont pas été activés pour maîtriser le coût du lab. Le détail et les actions envisagées sont dans [docs/security-posture.md](./docs/security-posture.md).
 
-Correspondance détaillée avec les piliers Microsoft : [docs/zero-trust-mapping.md](./docs/zero-trust-mapping.md).
-
----
-
-## ⚔️ Attaque & Défense (résumé)
-
-| # | Attaque simulée | Contrôle qui l'arrête | Résultat |
-| :-: | :--- | :--- | :--- |
-| 1 | Connexion depuis un poste non conforme | Conditional Access + conformité Intune | ⛔ Bloqué |
-| 2 | Scan / mouvement latéral vers `10.1.3.4` | NSG `nsg-snet-db` | ⛔ Paquets rejetés |
-| 3 | Sortie Internet / exfiltration depuis la VM | UDR + Azure Firewall | ⛔ `HTTP 470 — Deny` |
-| 4 | Accès au Key Vault depuis Internet | Public access désactivé + Private Endpoint | ⛔ Rejeté |
-| 5 | Brute force sur un compte Entra (T1110) | Smart Lockout + règle Sentinel | 🔒 `50053` + alerte |
-
-Détail et preuves : [`06-attack-and-harden`](./06-attack-and-harden/) · techniques ATT&CK : [docs/mitre-attack-mapping.md](./docs/mitre-attack-mapping.md).
-
----
-
-## 📈 Posture de sécurité mesurée
-
-Exports Defender for Cloud du 13/12/2026 (*Microsoft cloud security benchmark*) :
-
-- **23** recommandations ouvertes : **9** High · **8** Medium · **6** Low.
-- **98** évaluations de conformité : **22** réussies · **42** en échec · **34** non applicables.
-- Les écarts sont **assumés et documentés** (plans Defender payants non activés pour rester dans le budget) → [docs/security-posture.md](./docs/security-posture.md).
-
----
-
-## 🗂️ Structure du dépôt
+## Structure
 
 ```text
 azure-zero-trust-hub-spoke/
-├── README.md                    ← vous êtes ici
-├── azure-hub-spoke-architecture.png
-├── 00-scoping/                  # gouvernance, Resource Groups, Policy, FinOps
-├── 01-identity-entra/           # PIM, Conditional Access, Identity Protection, SSO
-├── 02-endpoints-m365/           # Intune, Autopilot, M365, Purview DLP
-├── 03-network-hub-spoke/        # VNets, Firewall, UDR, NAT, Private DNS
-├── 04-data-private-endpoints/   # Key Vault, Managed Identity, Private Endpoint
-├── 05-secops-monitoring/        # Sentinel, KQL, Defender for Cloud, Arc
-├── 06-attack-and-harden/        # scénarios Red/Blue Team
-├── 07-iac-cicd/                 # Terraform + GitHub Actions (à venir)
-├── docs/
-│   ├── architecture.md          # réalisé vs cible, flux, IPAM
-│   ├── zero-trust-mapping.md    # piliers Zero Trust ↔ contrôles
-│   ├── mitre-attack-mapping.md  # techniques ATT&CK ↔ détections
-│   ├── threat-model.md          # STRIDE
-│   ├── security-posture.md      # résultats Defender + backlog
-│   ├── runbook.md               # reproduire / démonter le lab
-│   ├── costs.md                 # FinOps
-│   ├── lessons-learned.md       # retours d'expérience
-│   ├── roadmap.md               # limites connues & suite
-│   ├── repo-hygiene.md          # pseudonymisation avant publication
-│   └── adr/                     # décisions d'architecture (ADR)
-└── scripts/                     # export Azure, pseudonymisation, contrôle du dépôt
+├── 00-scoping/                  # gouvernance, Azure Policy et budget
+├── 01-identity-entra/           # PIM, accès conditionnel et SSO
+├── 02-endpoints-m365/           # Intune, Autopilot et Purview
+├── 03-network-hub-spoke/        # VNets, pare-feu, UDR et DNS privé
+├── 04-data-private-endpoints/   # Key Vault et Private Endpoint
+├── 05-secops-monitoring/        # Sentinel, KQL et Defender for Cloud
+├── 06-attack-and-harden/        # essais et résultats
+├── 07-iac-cicd/                 # Terraform et GitHub Actions (à venir)
+├── docs/                        # architecture, coûts, risques et décisions
+└── scripts/                     # export, pseudonymisation et contrôle
 ```
 
-Chaque module suit le même format : **Objectifs → Déploiement → Validation → Preuves → Exports → Limites**.
+Le dépôt contient aussi le schéma d'architecture et les documents de décision (ADR).
 
----
+## Outils et services
 
-## 🧰 Stack technique
+Azure, Entra ID P2, Intune, Microsoft 365 E5, Purview, Azure Firewall, NAT Gateway, Private DNS, Key Vault, Managed Identity, Sentinel, Defender for Cloud, Azure Arc, Python, PowerShell et Bash. Terraform et GitHub Actions OIDC sont prévus dans le module 07.
 
-`Microsoft Azure` · `Entra ID P2` · `Intune (MDM/MAM)` · `Windows Autopilot` · `Microsoft 365 E5` · `Purview DLP` · `Azure Firewall` · `NAT Gateway` · `Private DNS` · `Key Vault` · `Managed Identity` · `Microsoft Sentinel (KQL)` · `Defender for Cloud` · `Azure Arc` · `Python` · `PowerShell` · `Bash` · `Terraform` *(à venir)* · `GitHub Actions OIDC` *(à venir)*
+## Reproduire et nettoyer le lab
 
----
+Les prérequis, l'ordre de déploiement et les commandes de nettoyage sont dans le [runbook](./docs/runbook.md). Azure Firewall, NAT Gateway et Private Endpoints peuvent coûter tant qu'ils sont déployés ; consulte aussi le document sur les [coûts](./docs/costs.md).
 
-## 🔁 Reproduire le lab
+## Données et confidentialité
 
-Prérequis, ordre de déploiement et commandes de nettoyage : **[docs/runbook.md](./docs/runbook.md)**.
-⚠️ Azure Firewall, NAT Gateway et Private Endpoints sont facturés à l'heure : déployez par sessions courtes ([docs/costs.md](./docs/costs.md)).
+Les exports et captures peuvent contenir des identifiants du tenant. Les scripts [`sanitize.py`](./scripts/sanitize.py) et [`check-repo.sh`](./scripts/check-repo.sh) aident à les pseudonymiser et à repérer certains motifs sensibles. Ils ne remplacent pas une relecture manuelle ; la procédure est décrite dans [docs/repo-hygiene.md](./docs/repo-hygiene.md).
 
-## 🔒 Données et confidentialité
+## À propos
 
-Les exports et captures proviennent d'un tenant de laboratoire. Les scripts [`sanitize.py`](./scripts/sanitize.py) et [`check-repo.sh`](./scripts/check-repo.sh) pseudonymisent les identifiants et vérifient l'absence de secrets avant publication — voir [docs/repo-hygiene.md](./docs/repo-hygiene.md).
-
-## 🗺️ Suite
-
-Industrialisation Terraform + pipeline GitHub Actions, durcissement des écarts Defender, ajout de Bastion — voir [docs/roadmap.md](./docs/roadmap.md).
-
-## 👤 Auteur & licence
-
-**Ibrahima Dia** — Cybersécurité · Purple Team · Cloud security
-<!-- TODO : lien LinkedIn / GitHub / portfolio -->
+Ibrahima Dia — cybersécurité, Purple Team et sécurité cloud.
 
 Distribué sous licence [MIT](./LICENSE).

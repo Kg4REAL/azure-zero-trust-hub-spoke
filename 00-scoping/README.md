@@ -1,14 +1,14 @@
-# 00 — Cadrage, gouvernance & FinOps (`00-scoping`)
+# 00 — Cadrage, gouvernance et FinOps (`00-scoping`)
 
-> **Pilier Zero Trust : gouvernance** — poser le périmètre, les garde-fous et le budget *avant* de déployer quoi que ce soit.
+Ce module pose le cadre du lab : organisation des ressources, règles Azure et suivi du budget.
 
-## 🎯 Objectifs
+## Objectifs
 
 1. **Segmenter** les ressources par fonction (Hub, Spoke Production, SecOps, Endpoints) via des *Resource Groups* dédiés.
-2. **Prévenir** les dérives avec Azure Policy (initiative `ASC Default` + refus de l'accès public aux Key Vault) — voir aussi [ADR-0001](../docs/adr/0001-regions-et-politique.md) pour la restriction de régions.
+2. **Prévenir** les dérives avec Azure Policy (initiative `ASC Default` + refus de l'accès public aux Key Vault). Les écarts de région sont décrits dans la [feuille de route](../docs/roadmap.md).
 3. **Maîtriser les coûts** : budget et alertes créés avant tout déploiement ([docs/costs.md](../docs/costs.md)).
 
-## 🏗️ Resource Groups
+## Groupes de ressources
 
 | Resource Group | Rôle | Ressources principales |
 | :--- | :--- | :--- |
@@ -17,14 +17,14 @@
 | `rg-zt-secops` | Supervision et posture | `law-zt-secops-kg1` (Log Analytics), Microsoft Sentinel, Azure Arc |
 | `rg-zt-intune` | Test Endpoint Management | `vm-win11-zt` (Windows 11 Enterprise enrôlé Intune) |
 
-## 🛡️ Politiques Azure appliquées
+## Politiques Azure appliquées
 
 | Attribution | Type | Effet recherché |
 | :--- | :---: | :--- |
 | `ASC Default` | Initiative | Audit continu de la conformité (base du Defender for Cloud CSPM) |
 | `Azure Key Vault should disable public network access` | Policy | Empêche la création de coffres exposés sur Internet (cohérent avec le module 04) |
 
-## 📸 Preuves
+## Captures à intégrer
 
 | Fichier | Ce qu'il prouve |
 | :--- | :--- |
@@ -32,18 +32,18 @@
 | `screenshots/02-resource-groups-overview.png` | Découpage en 4 Resource Groups |
 | `screenshots/03-azure-policy-assignment.png` | Policies attribuées sur l'abonnement |
 
-## 📦 Exports
+## Exports
 
 | Fichier | Contenu |
 | :--- | :--- |
 | `exports/AssignmentListExport.csv` | Liste des attributions Azure Policy (2 entrées) |
 
-## ⚠️ Points d'attention
+## Points à vérifier
 
-- L'export ne contient **pas** la politique de restriction de régions décrite dans l'ADR-0001 : ré-exporter après vérification, ou préciser qu'elle est héritée de l'offre *Azure for Students*.
-- `vm-win11-zt` est déployée en **France Central** (le reste en Spain Central) : voir [ADR-0001](../docs/adr/0001-regions-et-politique.md).
+- L'export ne contient **pas** la politique de restriction de régions : vérifier si elle est héritée de l'offre *Azure for Students* ou s'il faut la réexporter.
+- `vm-win11-zt` est déployée en **France Central** (le reste en Spain Central) ; cette exception est signalée dans la documentation sur l'[architecture](../docs/architecture.md).
 - Le nom de l'initiative `ASC Default` contient l'identifiant d'abonnement : à pseudonymiser avant publication ([repo-hygiene](../docs/repo-hygiene.md)).
 
-## ➡️ Suite
+## Étape suivante
 
 Identités et accès : [`01-identity-entra`](../01-identity-entra/).
