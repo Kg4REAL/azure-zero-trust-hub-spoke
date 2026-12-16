@@ -28,7 +28,7 @@ Ce module décrit la gestion des appareils Windows, les protections BYOD et les 
 - Un poste **non conforme** perd l'accès aux ressources → scénario 1 du module [06](../06-attack-and-harden/).
 - Les données de test DLP sont **fictives** (aucune vraie donnée de carte).
 
-## Captures à intégrer
+## Captures disponibles
 
 | Fichier | Ce qu'il prouve |
 | :--- | :--- |
@@ -48,7 +48,7 @@ Ce module décrit la gestion des appareils Windows, les protections BYOD et les 
 | `Compliance Policy Profiles_….csv` | 1 politique de conformité Windows 10/11 |
 | `Configuration profiles_….csv` | 1 profil Settings Catalog |
 | `Client apps_….csv` | Application Firefox déployée |
-| `DevicesWithInventory_….zip` | Inventaire des appareils *(contient des identifiants : pseudonymiser)* |
+| `DevicesWithInventory-sanitized.zip` | Inventaire des appareils pseudonymisé |
 
 ## Limites
 

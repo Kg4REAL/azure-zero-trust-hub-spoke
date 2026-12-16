@@ -1,25 +1,18 @@
 # Hygiène du dépôt
 
-Les exports et captures du lab peuvent contenir des informations sur le tenant. Avant de publier des fichiers, vérifier les points suivants :
+Les exports et captures d'un lab peuvent révéler des informations sur le tenant, les comptes et les ressources. N'ajouter que des exemples pseudonymisés.
 
-| Constat | Où | Risque | Action |
-| :--- | :--- | :--- | :--- |
-| UPN réel d'un compte (domaine `onmicrosoft.com` du tenant) | Exports CSV de Sentinel, logs brute force, politiques RBAC | Révèle le tenant et une adresse personnelle | Remplacer par `user.test@<tenant>.onmicrosoft.com` |
-| Identifiant réel codé en dur dans une requête KQL | `01-detect-breakglass-login.kql` (version assainie fournie) | Cible d'attaque (phishing, spraying) | Utiliser une variable / un *watchlist* |
-| **GUID** (abonnement, tenant, objets) | JSON des politiques CA, CSV Policy/RBAC/Defender, `topology.svg` | Cartographie du tenant | Passer `scripts/sanitize.py` puis `check-repo.sh` |
-| **IP publiques** (jumpbox, poste Windows) | `AzureVirtualMachines.csv` | Exposition directe | Remplacer par `203.0.113.x` (plage de documentation) |
-| Identifiants dans les archives `.zip` | `DevicesWithInventory_….zip`, export ARM | Fuites cachées | Contrôler le contenu avant de committer |
-| Captures d'écran | tous les modules | E-mails, identifiants et autres informations visibles | Relire chaque capture avant publication et supprimer ses métadonnées |
+Avant de publier, remplacer les UPN, domaines de tenant, GUID, IP publiques, noms de ressources et autres identifiants par des valeurs fictives cohérentes. Ne jamais publier de mots de passe, clés, jetons ou valeurs de secrets, même s'ils viennent d'un environnement de test.
 
 ## Vérifications avant publication
 
 ```bash
 ./scripts/sanitize.py                 # pseudonymise les exports-raw/
 ./scripts/check-repo.sh                # doit afficher OK
-exiftool -all= -overwrite_original **/*.png
+git diff --check
 git diff --stat                        # relire
 ```
 
-Si un identifiant réel a déjà été poussé, il faut le révoquer ou le faire tourner, puis nettoyer l'historique Git avec `git filter-repo`. Supprimer le fichier du dernier commit ne suffit pas.
+`sanitize.py` ne traite que les fichiers texte placés dans `exports-raw/` et écrit les résultats dans `exports/`. Il ne nettoie pas les fichiers déjà suivis dans `exports/`, les images ni les archives. Inspecter le contenu de chaque `.zip` et relire visuellement les captures, y compris les barres de compte, les journaux et les sorties de terminal. `check-repo.sh` ne peut pas vérifier ces contenus binaires.
 
-La suppression du pare-feu et des Private Endpoints après les tests ne retire pas les identifiants du tenant présents dans les exports.
+Si un vrai secret a été publié, le révoquer ou le renouveler immédiatement. Pour les données déjà poussées, supprimer ou anonymiser le fichier dans le dernier commit ne suffit pas : l'historique Git doit également être nettoyé, puis les branches concernées repoussées de manière coordonnée.

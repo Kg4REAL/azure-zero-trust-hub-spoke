@@ -45,7 +45,7 @@ La dernière politique n'est pas encore nommée CA05 dans l'export. Il reste aus
 | Connexion depuis un poste non conforme | Accès refusé par CA | [`06-attack-and-harden`](../06-attack-and-harden/) scénario 1 |
 | Échecs de connexion répétés | Smart Lockout + alerte Sentinel | scénario 5 |
 
-## Captures à intégrer
+## Captures disponibles
 
 | Fichier | Ce qu'il prouve |
 | :--- | :--- |
@@ -69,7 +69,7 @@ La dernière politique n'est pas encore nommée CA05 dans l'export. Il reste aus
 
 - **Blocage de l'authentification héritée (*Legacy Authentication*)** et **Access Reviews** : ces éléments étaient mentionnés mais n'ont ni export ni capture — à ajouter (recommandé : CA06 *Block legacy auth*) ou à retirer.
 - Les rôles **Azure RBAC** (ex. *Owner* sur l'abonnement) sont distincts des rôles Entra gérés par PIM : voir [roadmap](../docs/roadmap.md).
-- Les JSON contiennent des identifiants d'objet et le domaine du tenant : [pseudonymiser](../docs/repo-hygiene.md).
+- Les identifiants d'objet et adresses des JSON ont été pseudonymisés ; relire les exports avant toute nouvelle publication ([repo-hygiene](../docs/repo-hygiene.md)).
 
 ## Étape suivante
 

@@ -34,7 +34,7 @@ Depuis `vm-app-prod` :
 - `curl` vers un domaine **autorisé** → `HTTP/2 200`.
 - `curl` vers un domaine **non listé** → `HTTP/1.1 470 — Action: Deny. Reason: No rule matched` (réponse générée par le Firewall).
 
-## Captures à intégrer
+## Captures disponibles
 
 | Fichier | Ce qu'il prouve |
 | :--- | :--- |
@@ -50,9 +50,8 @@ Depuis `vm-app-prod` :
 | Fichier | Contenu |
 | :--- | :--- |
 | `topology.svg` | Topologie exportée depuis Azure |
-| `AzureVirtualMachines.csv` | 3 VMs (`vm-hub-jumpbox`, `vm-app-prod`, `vm-win11-zt`), toutes désallouées — `vm-app-prod` sans IP publique ; jumpbox et poste Windows avec IP publique *(à pseudonymiser)* |
+| `AzureVirtualMachines.csv` | 3 VMs désallouées ; les IP et identifiants d'abonnement sont pseudonymisés |
 | `AzureprivateDnsZones.csv` | Les 2 zones Private DNS |
-| `azure-zero-trust-hub-spoke.zip` | Export de modèle ARM *(vérifier qu'il contient bien Firewall + Policy)* |
 
 ## Points à vérifier
 

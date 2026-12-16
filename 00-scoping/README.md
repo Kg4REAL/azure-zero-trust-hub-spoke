@@ -24,7 +24,7 @@ Ce module pose le cadre du lab : organisation des ressources, règles Azure et s
 | `ASC Default` | Initiative | Audit continu de la conformité (base du Defender for Cloud CSPM) |
 | `Azure Key Vault should disable public network access` | Policy | Empêche la création de coffres exposés sur Internet (cohérent avec le module 04) |
 
-## Captures à intégrer
+## Captures disponibles
 
 | Fichier | Ce qu'il prouve |
 | :--- | :--- |
@@ -42,7 +42,7 @@ Ce module pose le cadre du lab : organisation des ressources, règles Azure et s
 
 - L'export ne contient **pas** la politique de restriction de régions : vérifier si elle est héritée de l'offre *Azure for Students* ou s'il faut la réexporter.
 - `vm-win11-zt` est déployée en **France Central** (le reste en Spain Central) ; cette exception est signalée dans la documentation sur l'[architecture](../docs/architecture.md).
-- Le nom de l'initiative `ASC Default` contient l'identifiant d'abonnement : à pseudonymiser avant publication ([repo-hygiene](../docs/repo-hygiene.md)).
+- Les identifiants d'abonnement des exports ont été pseudonymisés ; relire les fichiers avant toute nouvelle publication ([repo-hygiene](../docs/repo-hygiene.md)).
 
 ## Étape suivante
 

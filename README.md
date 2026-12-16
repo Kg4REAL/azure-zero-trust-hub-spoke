@@ -2,7 +2,7 @@
 
 Je construis ce dépôt autour d'un laboratoire Azure et Microsoft 365. J'y décris les choix d'architecture, les réglages que j'ai testés et les points qu'il me reste à terminer.
 
-Le projet est encore en cours. Les preuves et exports ne sont pas tous présents dans le dépôt, et le module Terraform/GitHub Actions reste à réaliser. Les écarts connus sont notés dans les modules et dans la [feuille de route](./docs/roadmap.md).
+Le projet est encore en cours. Les captures et exports disponibles sont rangés dans leurs modules ; certains éléments restent à compléter, et le module Terraform/GitHub Actions reste à réaliser. Les écarts connus sont notés dans les modules et dans la [feuille de route](./docs/roadmap.md).
 
 ## Périmètre du laboratoire
 
@@ -12,13 +12,13 @@ Les modules suivent les étapes du projet :
 
 | Module | Sujet | État dans le dépôt |
 | :--- | :--- | :--- |
-| [`00-scoping`](./00-scoping/) | Gouvernance, Azure Policy et budget | README présent ; captures et exports à ajouter |
-| [`01-identity-entra`](./01-identity-entra/) | Identités, PIM et accès conditionnel | README présent ; captures et exports à ajouter |
-| [`02-endpoints-m365`](./02-endpoints-m365/) | Intune, Autopilot et protection des données | README présent ; captures et exports à ajouter |
-| [`03-network-hub-spoke`](./03-network-hub-spoke/) | Réseau, pare-feu, routage et DNS privé | README présent ; captures et exports à ajouter |
-| [`04-data-private-endpoints`](./04-data-private-endpoints/) | Key Vault et Private Endpoint | README présent ; preuves et script à ajouter |
-| [`05-secops-monitoring`](./05-secops-monitoring/) | Sentinel, KQL et Defender for Cloud | README et une requête KQL présents ; preuves à ajouter |
-| [`06-attack-and-harden`](./06-attack-and-harden/) | Tests des contrôles et détection | README présent ; preuves à ajouter |
+| [`00-scoping`](./00-scoping/) | Gouvernance, Azure Policy et budget | README, captures et exports disponibles |
+| [`01-identity-entra`](./01-identity-entra/) | Identités, PIM et accès conditionnel | README, captures et exports disponibles |
+| [`02-endpoints-m365`](./02-endpoints-m365/) | Intune, Autopilot et protection des données | README, captures et exports disponibles |
+| [`03-network-hub-spoke`](./03-network-hub-spoke/) | Réseau, pare-feu, routage et DNS privé | README, captures et exports disponibles |
+| [`04-data-private-endpoints`](./04-data-private-endpoints/) | Key Vault et Private Endpoint | README, captures et exports disponibles ; script à ajouter |
+| [`05-secops-monitoring`](./05-secops-monitoring/) | Sentinel, KQL et Defender for Cloud | README, requêtes, captures et exports disponibles |
+| [`06-attack-and-harden`](./06-attack-and-harden/) | Tests des contrôles et détection | README, captures et exports disponibles |
 | [`07-iac-cicd`](./07-iac-cicd/) | Terraform et GitHub Actions avec OIDC | Conception documentée ; code et pipeline à construire |
 
 ## Architecture
@@ -77,7 +77,7 @@ Les prérequis, l'ordre de déploiement et les commandes de nettoyage sont dans 
 
 ## Données et confidentialité
 
-Les exports et captures peuvent contenir des identifiants du tenant. Les scripts [`sanitize.py`](./scripts/sanitize.py) et [`check-repo.sh`](./scripts/check-repo.sh) aident à les pseudonymiser et à repérer certains motifs sensibles. Ils ne remplacent pas une relecture manuelle ; la procédure est décrite dans [docs/repo-hygiene.md](./docs/repo-hygiene.md).
+Les exports et captures sont des exemples pseudonymisés, mais doivent toujours être relus avant publication. [`sanitize.py`](./scripts/sanitize.py) traite les fichiers texte placés dans `exports-raw/` ; il ne nettoie pas les captures ni les archives déjà présentes dans `exports/`. Consulte [docs/repo-hygiene.md](./docs/repo-hygiene.md) et lance [`check-repo.sh`](./scripts/check-repo.sh) avant chaque publication.
 
 ## À propos
 

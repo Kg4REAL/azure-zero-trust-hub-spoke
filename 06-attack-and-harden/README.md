@@ -20,7 +20,7 @@ Tentatives répétées ─► Entra ID Smart Lockout (50053) ─► SigninLogs �
 
 La règle KQL correspondante est décrite dans le [module de supervision](../05-secops-monitoring/README.md) ; son fichier reste à ajouter.
 
-## Captures à intégrer
+## Captures disponibles
 
 | Fichier | Scénario |
 | :--- | :-: |
@@ -33,7 +33,7 @@ La règle KQL correspondante est décrite dans le [module de supervision](../05-
 
 | Fichier | Contenu |
 | :--- | :--- |
-| `exports/bruteforce-signin-logs.csv` | 2 événements `50053` *(contient un UPN et des IP : pseudonymiser)* |
+| `exports/bruteforce-signin-logs.csv` | 2 événements `50053` pseudonymisés |
 
 ## Informations à consigner pour chaque scénario
 

@@ -28,7 +28,7 @@ Chaque règle est testée dans le module [06](../06-attack-and-harden/) (scénar
 
 Analyse et plan de remédiation : [docs/security-posture.md](../docs/security-posture.md).
 
-## Captures à intégrer
+## Captures disponibles
 
 | Fichier | Ce qu'il prouve |
 | :--- | :--- |

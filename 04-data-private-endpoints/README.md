@@ -34,7 +34,7 @@ vm-app-prod ──(3) GET secret + jeton──► Private Endpoint ──► Key
 - Le script Python récupère le secret **sans identifiant statique**.
 - Depuis Internet, la requête est rejetée (scénario 4 du module [06](../06-attack-and-harden/)).
 
-## Captures à intégrer
+## Captures disponibles
 
 | Fichier | Ce qu'il prouve |
 | :--- | :--- |
@@ -47,7 +47,7 @@ vm-app-prod ──(3) GET secret + jeton──► Private Endpoint ──► Key
 
 | Fichier | Contenu |
 | :--- | :--- |
-| `exports/role-assignments-2026-12-13.csv` | 5 attributions RBAC *(contient des identifiants : pseudonymiser)* |
+| `exports/role-assignments-2026-12-13.csv` | 5 attributions RBAC pseudonymisées |
 | `exports/get_secret.py` | ❗ **Référencé mais absent de l'archive** — à ajouter (sans secret en dur) |
 
 ## Points à vérifier
